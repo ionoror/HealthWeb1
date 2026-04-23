@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Files</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin: 20px;
+            background: #dfe4c5;
+        }
+
+        .preview img {
+            max-width: 150px;
+            margin: 10px;
+        }
+
+        iframe {
+            width: 300px;
+            height: 400px;
+            margin-top: 10px;
+        }
+
+        /* 👇 BUTTONS */
+        button {
+            background-color: #a5c3cb;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        /* 👇 "Select file" BUTTON */
+        input[type="file"]::file-selector-button {
+            background-color: #a5c3cb;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Upload your medical documents or photos</h2>
+
+<input type="file" id="fileInput">
+<button onclick="subirArchivo()">Upload</button>
+
+<h3>Uploaded file:</h3>
+<div id="resultado"></div>
+
+<script>
+    async function subirArchivo() {
+        const input = document.getElementById("fileInput");
+
+        if (!input.files.length) {
+            alert("Select a file");
+            return;
+        }
+
+        const archivo = input.files[0];
+
+        const resultado = document.getElementById("resultado");
+        resultado.innerHTML = "";
+
+        if (archivo.type.startsWith("image/")) {
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(archivo);
+            img.style.maxWidth = "200px";
+            resultado.appendChild(img);
+
+        } else if (archivo.type === "application/pdf") {
+            const iframe = document.createElement("iframe");
+            iframe.src = URL.createObjectURL(archivo);
+            resultado.appendChild(iframe);
+
+        } else {
+            resultado.textContent = "Selected file: " + archivo.name;
+        }
+
+        const formData = new FormData();
+        formData.append("file", archivo);
+
+        const res = await fetch("/upload", {
+            method: "POST",
+            body: formData
+        });
+
+        const json = await res.json();
+        console.log("Saved in:", json.file.filename);
+    }
+</script>
+
+<br><br>
+<button onclick="window.location='agenda.html'">Go to schedule</button>
+
+</body>
+</html>

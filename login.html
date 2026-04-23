@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register / Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-s2YXVW3LZAlRmvnE0msv7elhWzezqcRvig&s"); 
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(230, 230, 250, 0.9); 
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #0b0054;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .toggle {
+            text-align: center;
+            margin-top: 10px;
+            cursor: pointer;
+            color: #0b0054;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 id="form-title">Register</h2>
+
+    <form id="form">
+        <input type="text" id="nombre" placeholder="Full name" required>
+        <input type="email" id="correo" placeholder="Email address" required>
+        <input type="password" id="password" placeholder="Password" required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div class="toggle" onclick="toggleForm()">
+        Already have an account? Log in
+    </div>
+</div>
+
+<script>
+    let isLogin = false;
+
+    function toggleForm() {
+        const title = document.getElementById("form-title");
+        const nombre = document.getElementById("nombre");
+        const toggleText = document.querySelector(".toggle");
+
+        isLogin = !isLogin;
+
+        if (isLogin) {
+            title.textContent = "Login";
+            nombre.style.display = "none";
+            toggleText.textContent = "Don't have an account? Register";
+        } else {
+            title.textContent = "Register";
+            nombre.style.display = "block";
+            toggleText.textContent = "Already have an account? Log in";
+        }
+    }
+
+    document.getElementById("form").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const nombre = document.getElementById("nombre").value;
+        const correo = document.getElementById("correo").value;
+        const password = document.getElementById("password").value;
+
+        if (isLogin) {
+            alert("Logging in with:\nEmail: " + correo);
+        } else {
+            alert("Registered:\nName: " + nombre + "\nEmail: " + correo);
+        }
+
+        window.location.href = "http://127.0.0.1:5501/Info.html";
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule with Reminders</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+
+            /* BACKGROUND IMAGE */
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREGDcZk_9LLwaSnLnuDN8LciuJO8GQq7CANw&s"); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin: auto;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #a5c3cb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #17356f;
+        }
+
+        .evento {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+    </style>
+<script>
+function guardarEvento() {
+    // Obtener valores
+    const titulo = document.getElementById("titulo").value;
+    const descripcion = document.getElementById("descripcion").value;
+    const fecha = document.getElementById("fecha").value;
+    const contacto = document.getElementById("contacto").value;
+
+    // Validación simple
+    if (!titulo || !fecha) {
+        alert("Please fill at least title and date");
+        return;
+    }
+
+    // Crear recuadro del evento
+    const eventoDiv = document.createElement("div");
+    eventoDiv.classList.add("evento");
+
+    eventoDiv.innerHTML = `
+        <strong>📌 ${titulo}</strong><br>
+        📝 ${descripcion}<br>
+        📅 ${fecha}<br>
+        📲 ${contacto}
+    `;
+
+    // Agregar a la lista
+    document.getElementById("listaEventos").appendChild(eventoDiv);
+
+    // Limpiar campos
+    document.getElementById("titulo").value = "";
+    document.getElementById("descripcion").value = "";
+    document.getElementById("fecha").value = "";
+    document.getElementById("contacto").value = "";
+}
+</script>
+
+</head>
+<body>
+
+    <div class="container">
+        <h2>Schedule with Reminders</h2>
+
+        <label>Event title:</label>
+        <input id="titulo" type="text" placeholder="Ex. Meeting, medical appointment">
+
+        <label>Description:</label>
+        <textarea id="descripcion" placeholder="Event details"></textarea>
+
+        <label>Date and time:</label>
+        <input id="fecha" type="datetime-local">
+
+        <label>Email or phone for reminder:</label>
+        <input id="contacto" type="text" placeholder="example@mail.com or +521234567890">
+
+        <button onclick="guardarEvento()">Save event</button>
+
+        <h3>My events</h3>
+        <div id="listaEventos"></div>
+    </div>
+
+</body>
+</html>
